@@ -1,12 +1,12 @@
 ---
 layout: document
-title: Asian Focus - Digital Comics Task Force - Publishing Community Group Plenary
+title: "AI Disclosure: Reporting and documenting the use of AI in published documents"
 date: 2026-10-15
 ---
 
 ![W3C Logo](https://www.w3.org/Icons/w3c_home)
 
-**Publishing Community Group Plenary:** **Launching Digital Comics Task Force** 
+**AI Disclosure: Reporting and documenting the use of AI in published documents** 
 **Minutes 15 October 2026 /4:00 PM JST | 9:00 AM CEST | 7:00 GMT | 3:00 AM EDT**
 
 
