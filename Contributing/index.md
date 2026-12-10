@@ -10,6 +10,7 @@ The minutes of the meetings, including the minutes of the WG Task Forces, are st
 An index of all agendas and minutes is available below.
 
 ## Meeting Agenda and Minutes
+* 2026, December 10th, EPUB Documentation is a complex issue due to the diversity of its audience which takes on various roles in the EPUB ecosystem. Reading-system developers, publishers, independent authors and accessibility practitioners largely differ in terms of their respective technical knowledge, professional focus and needs. In addition, the available information is currently spread across many specifications, notes, blog posts and legacy sites, so that it is often a challenge to get an overview and to find quickly the needed information. Non-technical readers also need a presentation that aligns with their own experiences and helps them with specific tasks.
 * [2026, November 05th, Reporting and documenting AI in ebooks](Minutes/2026-11-05-publishingcg.html). Publishers have brought forward the requirement from the EU to report and document the use of AI in the production of published materials. There are two Github issue on this topic: [Reporting and documenting the use of AI in published documents](https://github.com/w3c-cg/publ-a11y/issues/814) and 
 [Identifying AI contributions to EPUB content](https://github.com/w3c/epub-specs/issues/2833#issuecomment-6570781747).
 * [2026, October 15th, Digital Comics Task Force - Asian focus](Minutes/2026-10-15-publishingc-comicTFAsianFocus.html).
