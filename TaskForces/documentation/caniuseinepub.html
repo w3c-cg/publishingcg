@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can I use it in EPUB? Reading system support | W3C Publishing Community Group</title>
+<meta name="description" content="Which EPUB features work in which reading apps, in plain language, based on the W3C EPUB test suite results.">
+<style>
+:root{
+  --ink:#1b1f24; --muted:#555d66; --line:#d5dae0; --bg:#fff; --panel:#f5f7f9; --accent:#005a9c; --accent-ink:#fff;
+  --yes-bg:#dcf3e3; --yes-ink:#0b5a26; --part-bg:#fff1cc; --part-ink:#6b4a00;
+  --no-bg:#fde1e1; --no-ink:#8a1414; --none-bg:#eceef1; --none-ink:#4a5058;
+  --focus:#c75000;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#e8eaed; --muted:#a9b0b8; --line:#3a4048; --bg:#15181c; --panel:#1e2228; --accent:#6cb4ff; --accent-ink:#0b1420;
+    --yes-bg:#123a22; --yes-ink:#a8e8bd; --part-bg:#3d3112; --part-ink:#f3d78a;
+    --no-bg:#4a1a1a; --no-ink:#ffb8b8; --none-bg:#2a2f36; --none-ink:#c4cad1; --focus:#ffa657;
+  }
+}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:var(--bg);padding:.5rem 1rem;z-index:10}
+header.site{border-bottom:1px solid var(--line);padding:.6rem 1.25rem;font-size:.9rem;color:var(--muted)}
+header.site a{text-decoration:none}
+main{max-width:1400px;margin:0 auto;padding:1.25rem}
+h1{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2;margin:.5rem 0 .5rem}
+.lede{font-size:1.1rem;max-width:62rem;margin:0 0 1rem}
+.notice{background:var(--panel);border-left:4px solid var(--accent);padding:.8rem 1rem;max-width:62rem;margin:0 0 1.25rem;font-size:.95rem}
+.notice p{margin:.3rem 0}
+.controls{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:flex-end;margin:1rem 0;padding:1rem;background:var(--panel);border-radius:8px}
+.controls label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.25rem}
+select,input[type=search]{font:inherit;padding:.45rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-width:16rem}
+.viewswitch{display:flex;border:1px solid var(--accent);border-radius:6px;overflow:hidden}
+.viewswitch button{font:inherit;border:0;background:var(--bg);color:var(--accent);padding:.45rem .9rem;cursor:pointer}
+.viewswitch button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin:.5rem 0 1rem;font-size:.9rem}
+.legend span.s{margin-right:.25rem}
+.s{display:inline-flex;align-items:center;gap:.3rem;border-radius:4px;padding:.15rem .45rem;font-size:.85rem;font-weight:600;white-space:nowrap}
+.s.yes{background:var(--yes-bg);color:var(--yes-ink)}
+.s.part{background:var(--part-bg);color:var(--part-ink)}
+.s.no{background:var(--no-bg);color:var(--no-ink)}
+.s.none,.s.na{background:var(--none-bg);color:var(--none-ink);font-weight:500}
+.s .ic{font-size:.9em}
+.count{display:block;font-weight:400;font-size:.75rem;opacity:.85}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%}
+caption{text-align:left;padding:.75rem 1rem;font-weight:600;color:var(--muted)}
+th,td{border-top:1px solid var(--line);padding:.5rem .6rem;vertical-align:top;text-align:left}
+thead th{background:var(--panel);font-size:.85rem;position:sticky;top:0;z-index:2}
+thead th .plat{display:block;font-weight:400;color:var(--muted);font-size:.75rem}
+tbody th[scope=row]{min-width:17rem;max-width:24rem;font-weight:400}
+.sticky{position:sticky;left:0;background:var(--bg);z-index:1}
+thead th.sticky{z-index:3;background:var(--panel)}
+tr.grp th{background:var(--panel);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+td.c{text-align:center;min-width:6.5rem}
+button.feat{font:inherit;font-weight:600;background:none;border:0;padding:0;color:var(--ink);text-align:left;cursor:pointer;display:flex;gap:.4rem;align-items:baseline}
+button.feat::before{content:"▸";color:var(--accent);flex:none;transition:transform .15s}
+button.feat[aria-expanded=true]::before{transform:rotate(90deg)}
+.what{display:block;color:var(--muted);font-size:.85rem;margin-top:.15rem}
+.badge{font-size:.7rem;font-weight:700;background:var(--accent);color:var(--accent-ink);border-radius:3px;padding:0 .3rem;margin-left:.35rem;vertical-align:middle}
+tr.detail td{background:var(--panel);padding:1rem}
+tr.detail[hidden]{display:none}
+.detail h3{font-size:1rem;margin:0 0 .5rem}
+.detail table{background:var(--bg);font-size:.85rem}
+.detail td,.detail th{padding:.35rem .5rem}
+.detail td.wc{min-width:20rem}
+.vr{display:flex;flex-wrap:wrap;gap:.25rem}
+.vr .s{font-size:.75rem;padding:.05rem .35rem}
+.req{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:0 .25rem;margin-left:.3rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,26rem),1fr));gap:1rem}
+.card{border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;background:var(--bg)}
+.card h2{font-size:1.2rem;margin:0 0 .25rem}
+.card .meta{color:var(--muted);font-size:.85rem;margin:0 0 .6rem}
+.card p{margin:.4rem 0}
+.card .warn{background:var(--part-bg);color:var(--part-ink);padding:.4rem .6rem;border-radius:5px;font-size:.88rem}
+.card h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:.9rem 0 .3rem}
+.card ul{margin:.2rem 0;padding-left:1.1rem;font-size:.92rem}
+.card details{margin-top:.6rem;font-size:.9rem}
+.card summary{cursor:pointer;color:var(--accent)}
+.loadstatus{font-size:.9rem;color:var(--muted);margin:.5rem 0}
+.loadstatus.error{color:var(--no-ink);background:var(--no-bg);padding:.6rem .8rem;border-radius:6px}
+.controls[hidden]{display:none}
+.empty{padding:2rem;text-align:center;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:1rem 1.25rem;color:var(--muted);font-size:.88rem}
+footer p{max-width:62rem}
+@media (max-width:700px){.controls>div{flex:1 1 100%}select,input[type=search]{min-width:0;width:100%}tbody th[scope=row]{min-width:12rem}.sticky{position:static}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site">
+  <a href="https://w3c-cg.github.io/publishingcg/">W3C Publishing Community Group</a> ›
+  <a href="https://w3c-cg.github.io/publishingcg/TaskForces/documentation">Documentation Task Force</a> ›
+  EPUB support by reading system
+</header>
+<main id="content">
+  <h1>Can I use it in EPUB?</h1>
+  <p class="lede">Which EPUB features work in which reading apps, explained in plain language. Choose what you want to do, then see which apps support it.</p>
+  <div class="notice" role="note">
+    <p><strong>Where this comes from.</strong> These results come from the <a href="https://w3c.github.io/epub-tests/">W3C EPUB 3 test suite</a> and the reports submitted for it, loaded live each time you open this page. The tests check whether apps follow the EPUB specifications. They are not a complete audit of how each app renders real books.</p>
+    <p><strong>Dates matter.</strong> Each report is a snapshot. Several date from 2023 (EPUB 3.3 testing), and apps with no EPUB 3.4 report are shown with their EPUB 3.3 results and may not reflect the current version of the app. Apps not listed here have not submitted results yet.</p>
+  </div>
+
+  <p id="loadstatus" class="loadstatus" role="status">Loading the latest test results…</p>
+  <div class="controls" id="controls" hidden>
+    <div>
+      <label for="task">I want to…</label>
+      <select id="task"><option value="">See all features</option></select>
+    </div>
+    <div>
+      <label for="q">Search features</label>
+      <input id="q" type="search" placeholder="e.g. fonts, spreads, audio" autocomplete="off">
+    </div>
+    <div>
+      <span id="viewlabel" style="display:block;font-weight:600;font-size:.9rem;margin-bottom:.25rem">View</span>
+      <div class="viewswitch" role="group" aria-labelledby="viewlabel">
+        <button type="button" id="v-feat" aria-pressed="true">By feature</button>
+        <button type="button" id="v-rs" aria-pressed="false">By reading app</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend" aria-label="Legend">
+    <span><span class="s yes"><span class="ic" aria-hidden="true">✓</span>Yes</span> all tests passed</span>
+    <span><span class="s part"><span class="ic" aria-hidden="true">◐</span>Partly</span> some tests passed</span>
+    <span><span class="s no"><span class="ic" aria-hidden="true">✕</span>No</span> no tests passed</span>
+    <span><span class="s none"><span class="ic" aria-hidden="true">–</span>Not tested</span> no result reported</span>
+    <span><span class="s na"><span class="ic" aria-hidden="true">∅</span>N/A</span> reported as not applicable (for example, the app or device doesn't offer this mode)</span>
+  </div>
+
+  <div id="live" class="skip" aria-live="polite"></div>
+  <section id="view-feat" aria-label="Support by feature"></section>
+  <section id="view-rs" aria-label="Support by reading app" hidden></section>
+</main>
+<footer>
+  <p>Data loaded from <a href="https://github.com/w3c/epub-tests">w3c/epub-tests</a> by the Documentation Task Force of the <a href="https://www.w3.org/community/publishingcg/">W3C Publishing Community Group</a>. If something looks wrong or your app is missing, <a href="https://github.com/w3c/epub-tests/blob/main/CONTRIBUTING.md">submit or update a test report</a> or <a href="https://github.com/w3c-cg/publishingcg/issues">open an issue</a>. This page is not a W3C Standard and is not endorsed by W3C or its Members.</p>
+</footer>
+
+<script>
+/* ==========================================================================
+   Configuration. Data is fetched live from the w3c/epub-tests repository.
+   ========================================================================== */
+const CONFIG = {
+  // GitHub API listings of the report folders (current EPUB 3.4 reports, then the EPUB 3.3 archive)
+  reportDirs: [
+    {api: "https://api.github.com/repos/w3c/epub-tests/contents/reports", base: "https://w3c.github.io/epub-tests/reports/", archive: false},
+    {api: "https://api.github.com/repos/w3c/epub-tests/contents/epub33/reports", base: "https://w3c.github.io/epub-tests/epub33/reports/", archive: true}
+  ],
+  // Test descriptions: the table that the epub-tests homepage includes (ReSpec data-include)
+  testsFragment: "https://w3c.github.io/epub-tests/generate/fragments/tests.html",
+  repo: "https://github.com/w3c/epub-tests"
+};
+
+/* --------------------------------------------------------------------------
+   Plain-language features (groups of test ids; a trailing * is a prefix)
+   and "I want to..." tasks. Edit these to change the page.
+   "exclude" lists tests left out because they check validators, not reading apps.
+   -------------------------------------------------------------------------- */
+const DEFS = {
+ "features": [
+  {
+   "id": "fxl-pages",
+   "group": "Fixed layout",
+   "name": "Fixed-layout pages",
+   "what": "Each page keeps its designed size and position, like a printed page. Used for picture books, comics, cookbooks and textbooks.",
+   "tests": [
+    "lay-pp-layout-pre-paginated",
+    "lay-pp-xhtml-icb",
+    "lay-pp-xhtml-icb_units",
+    "lay-pp-xhtml-icb_multi",
+    "lay-pp-xhtml-icb_multi_declarations",
+    "lay-pp-xhtml-icb_repeated-in-meta",
+    "lay-pp-xhtml-icb_invalid_meta",
+    "lay-pp-svg-icb_multi",
+    "lay-viewport-meta-prop"
+   ]
+  },
+  {
+   "id": "fxl-spreads",
+   "group": "Fixed layout",
+   "name": "Fixed-layout spreads (two pages side by side)",
+   "what": "Pages are shown in pairs like an open book, and a page can be placed on the left or right side of the spread.",
+   "tests": [
+    "lay-pp-layout-pre-paginated-spreads",
+    "lay-pp-page-spread-left",
+    "lay-pp-page-spread-right",
+    "lay-pp-page-spread-combined",
+    "lay-pp-spread-none"
+   ]
+  },
+  {
+   "id": "fxl-images",
+   "group": "Fixed layout",
+   "name": "Image-based pages (comics, picture books)",
+   "what": "Fixed-layout books made mostly of full-page images, either inside XHTML pages or placed directly in the reading order.",
+   "tests": [
+    "lay-pp-embedded-images",
+    "lay-pp-embedded-images-svg",
+    "lay-pp-images-in-spine",
+    "lay-pp-images-mixed"
+   ]
+  },
+  {
+   "id": "fxl-mixed",
+   "group": "Fixed layout",
+   "name": "Mixing fixed and reflowable pages in one book",
+   "what": "A mostly reflowable book with a few fixed pages (or the reverse), for example a novel with a full-page illustrated map.",
+   "tests": [
+    "lay-pp-spine-overrides_*",
+    "lay-page-layout-both",
+    "lay-page-layout-both-spread",
+    "lay-pp-layout-default"
+   ]
+  },
+  {
+   "id": "roll",
+   "group": "Fixed layout",
+   "name": "Roll layout (vertical scrolling comics)",
+   "new": true,
+   "what": "New in EPUB 3.4: images flow in one continuous vertical strip, as in webtoons.",
+   "tests": [
+    "lay-roll-*"
+   ]
+  },
+  {
+   "id": "flow",
+   "group": "Reading experience",
+   "name": "Scrolling instead of page turns",
+   "what": "Asking the app to present content as scrolled text rather than paginated screens (rendition:flow), and centring pages.",
+   "tests": [
+    "lay-pkg-flow-*",
+    "lay-rendition-flow-pre-pag",
+    "lay-reflow-align-x-center",
+    "scr-support_scrolled-*"
+   ]
+  },
+  {
+   "id": "reading-order",
+   "group": "Reading experience",
+   "name": "Reading order and non-linear content",
+   "what": "Chapters appear in the order you set, and content marked as non-linear (such as answer keys) can still be reached.",
+   "tests": [
+    "pkg-spine-order",
+    "pkg-spine-order-svg",
+    "pkg-spine-nonlinear-activation",
+    "pkg-spine-duplicate-*"
+   ]
+  },
+  {
+   "id": "toc",
+   "group": "Reading experience",
+   "name": "Table of contents",
+   "what": "The app builds its table of contents from your navigation document, and following its links works.",
+   "tests": [
+    "nav-*"
+   ]
+  },
+  {
+   "id": "footnotes",
+   "group": "Reading experience",
+   "name": "Footnote pop-ups",
+   "what": "Footnotes marked up with epub:type are shown in a pop-up or similar, without leaving the page. Optional for apps.",
+   "tests": [
+    "pss-*"
+   ]
+  },
+  {
+   "id": "links",
+   "group": "Reading experience",
+   "name": "Links to websites and email",
+   "what": "Links to the web open outside the book, and the reader is asked before, for example, an email is started.",
+   "tests": [
+    "pub-external-links",
+    "pub-external-links_consent"
+   ]
+  },
+  {
+   "id": "fonts",
+   "group": "Text and languages",
+   "name": "Embedded fonts",
+   "what": "Fonts you include in the book (OpenType, TrueType, WOFF, WOFF2) are used to display the text.",
+   "tests": [
+    "cnt-css-fonts",
+    "cnt-css-fonts_*"
+   ]
+  },
+  {
+   "id": "font-obfuscation",
+   "group": "Text and languages",
+   "name": "Obfuscated (protected) fonts",
+   "what": "Fonts scrambled with the EPUB font obfuscation method, as font licences sometimes require, are still displayed. Optional for apps.",
+   "tests": [
+    "ocf-font_obfuscation",
+    "ocf-font_obfuscation_bis"
+   ]
+  },
+  {
+   "id": "vertical",
+   "group": "Text and languages",
+   "name": "Vertical writing and East Asian typography",
+   "what": "The older -epub- prefixed CSS properties for vertical text, emphasis marks and line breaking in Japanese, Chinese and Korean. Optional for apps.",
+   "tests": [
+    "css-epub-*"
+   ]
+  },
+  {
+   "id": "rtl",
+   "group": "Text and languages",
+   "name": "Right-to-left and mixed-direction text",
+   "what": "Titles and author names in Arabic or Hebrew display correctly, and right-to-left page progression (also used for manga) is respected.",
+   "tests": [
+    "pkg-dir-*",
+    "pkg-dir_*",
+    "pkg-spine-progression*"
+   ]
+  },
+  {
+   "id": "lang",
+   "group": "Text and languages",
+   "name": "Book language",
+   "what": "The language set in the package is applied to the text, which matters for hyphenation, fonts and text-to-speech.",
+   "tests": [
+    "pkg-lang_but_not_content"
+   ]
+  },
+  {
+   "id": "mathml",
+   "group": "Text and languages",
+   "name": "Mathematics (MathML)",
+   "what": "Equations written in MathML are displayed as maths rather than as plain text or images.",
+   "tests": [
+    "cnt-mathml-support"
+   ]
+  },
+  {
+   "id": "images",
+   "group": "Images and media",
+   "name": "Image formats",
+   "what": "Which image formats display: JPEG, PNG, GIF, SVG, WebP, and the newer AVIF and JPEG XL.",
+   "tests": [
+    "pub-cmt-jpeg",
+    "pub-cmt-png",
+    "pub-cmt-gif",
+    "pub-cmt-svg",
+    "pub-cmt-webp",
+    "pub-cmt-avif",
+    "pub-cmt-jxl"
+   ]
+  },
+  {
+   "id": "audio",
+   "group": "Images and media",
+   "name": "Audio formats",
+   "what": "Which audio formats play inside the book: MP3, MP4/AAC and Opus.",
+   "tests": [
+    "pub-cmt-mp3",
+    "pub-cmt-mp4",
+    "pub-cmt-opus"
+   ]
+  },
+  {
+   "id": "svg",
+   "group": "Images and media",
+   "name": "SVG graphics and styling",
+   "what": "SVG used as a page or inside a page, including how your CSS applies to it.",
+   "tests": [
+    "cnt-svg-*",
+    "cnt-xhtml-support"
+   ]
+  },
+  {
+   "id": "data-urls",
+   "group": "Images and media",
+   "name": "Images written inline (data: URLs)",
+   "what": "Small images embedded directly in the HTML as data: URLs.",
+   "tests": [
+    "pub-data-urls_*"
+   ]
+  },
+  {
+   "id": "fallbacks",
+   "group": "Images and media",
+   "name": "Fallbacks for unsupported formats",
+   "what": "When you use a format apps may not support, the app shows the fallback you provided instead.",
+   "tests": [
+    "pub-foreign_*"
+   ]
+  },
+  {
+   "id": "mo",
+   "group": "Read aloud",
+   "name": "Media Overlays (text synchronised with narration)",
+   "what": "Recorded narration plays in sync with the text. Used for read-along children's books and accessible audio-text books.",
+   "tests": [
+    "mol-audio*",
+    "mol-ignore",
+    "mol-navigation",
+    "mol-support_xhtml",
+    "mol-support_xhtml-load",
+    "mol-support_xhtml-load-next",
+    "mol-timing-synchronization",
+    "mol-timing-synchronization_multiple_audio",
+    "mol-timing-synchronization_svg"
+   ]
+  },
+  {
+   "id": "mo-fxl",
+   "group": "Read aloud",
+   "name": "Media Overlays in fixed-layout books",
+   "what": "Synchronised narration in picture books and other fixed-layout titles.",
+   "tests": [
+    "mol-support_xhtml-fxl",
+    "mol-support_xhtml-load-fxl",
+    "mol-support_xhtml-load-next-fxl",
+    "mol-timing-synchronization_fxl",
+    "mol-timing-synchronization_multiple_audio-fxl",
+    "mol-timing-synchronization_svg-fxl"
+   ]
+  },
+  {
+   "id": "mo-css",
+   "group": "Read aloud",
+   "name": "Highlighting the words being read",
+   "what": "Your CSS class for the currently spoken text is applied, so readers can follow along.",
+   "tests": [
+    "mol-css"
+   ]
+  },
+  {
+   "id": "tts",
+   "group": "Read aloud",
+   "name": "Text-to-speech when no recording exists",
+   "what": "The app falls back to a synthetic voice for parts of a Media Overlay that have no recorded audio.",
+   "tests": [
+    "mol-tts_*"
+   ]
+  },
+  {
+   "id": "scripting",
+   "group": "Interactivity",
+   "name": "JavaScript in chapters",
+   "what": "Scripts in your pages run (quizzes, interactive figures). Apps are not required to support scripting.",
+   "tests": [
+    "scr-support",
+    "scr-support_svg",
+    "scr-support_origin",
+    "scr-support_origin_unique",
+    "scr-storage-delete"
+   ]
+  },
+  {
+   "id": "scripting-iframe",
+   "group": "Interactivity",
+   "name": "JavaScript in embedded frames",
+   "what": "Scripts inside an iframe or embedded object run, and stay inside their frame.",
+   "tests": [
+    "scr-support_iframe",
+    "scr-not-support_ccscript-*"
+   ]
+  },
+  {
+   "id": "rs-object",
+   "group": "Interactivity",
+   "name": "Detecting app features from scripts",
+   "what": "Scripts can ask the app what it supports (navigator.epubReadingSystem) and adapt.",
+   "tests": [
+    "scr-readingsystem-*"
+   ]
+  },
+  {
+   "id": "script-fallback",
+   "group": "Interactivity",
+   "name": "Fallback when scripts don't run",
+   "what": "Apps that don't run scripts show the non-scripted alternative you provided.",
+   "tests": [
+    "scr-support-fallback"
+   ]
+  },
+  {
+   "id": "consent",
+   "group": "Interactivity",
+   "name": "Asking consent for online content and scripts",
+   "what": "The reader is asked before the book fetches content from the internet or runs scripts.",
+   "tests": [
+    "sec-untrusted-consent_*"
+   ]
+  },
+  {
+   "id": "metadata",
+   "group": "Metadata and robustness",
+   "name": "Title and author display",
+   "what": "The right title and authors are shown, in the right order, even with several titles or creators.",
+   "tests": [
+    "pkg-title-order",
+    "pkg-creator-order",
+    "pkg-meta-whitespace",
+    "pkg-linked-records",
+    "pkg-unique-id*"
+   ]
+  },
+  {
+   "id": "robust",
+   "group": "Metadata and robustness",
+   "name": "Opening books that use newer or unknown features",
+   "what": "Books still open when they contain metadata, properties or collections the app does not know, or an older EPUB version number.",
+   "tests": [
+    "pkg-meta-unknown",
+    "pkg-manifest-unknown",
+    "pkg-spine-unknown",
+    "pkg-collections-unknown",
+    "pkg-version-backward"
+   ]
+  },
+  {
+   "id": "packaging",
+   "group": "Metadata and robustness",
+   "name": "Packaging, file paths and error handling",
+   "what": "Technical checks on the ZIP container, internal links and malformed files. Mainly of interest to reading-system developers.",
+   "tests": [
+    "ocf-metainf-*",
+    "ocf-package_*",
+    "ocf-url_*",
+    "ocf-zip-*",
+    "pub-file-urls",
+    "pub-xml-*",
+    "pkg-manifest-unlisted-resource"
+   ]
+  }
+ ],
+ "tasks": [
+  {
+   "id": "picture",
+   "label": "Make a picture book, comic or manga",
+   "features": [
+    "fxl-pages",
+    "fxl-spreads",
+    "fxl-images",
+    "fxl-mixed",
+    "roll",
+    "rtl",
+    "mo-fxl"
+   ]
+  },
+  {
+   "id": "readaloud",
+   "label": "Make a read-aloud book",
+   "features": [
+    "mo",
+    "mo-fxl",
+    "mo-css",
+    "tts",
+    "audio"
+   ]
+  },
+  {
+   "id": "cjk",
+   "label": "Publish in Japanese, Chinese or Korean",
+   "features": [
+    "vertical",
+    "rtl",
+    "fonts",
+    "lang"
+   ]
+  },
+  {
+   "id": "rtl",
+   "label": "Publish in Arabic, Hebrew or Persian",
+   "features": [
+    "rtl",
+    "lang",
+    "fonts"
+   ]
+  },
+  {
+   "id": "fonts",
+   "label": "Use my own fonts",
+   "features": [
+    "fonts",
+    "font-obfuscation"
+   ]
+  },
+  {
+   "id": "media",
+   "label": "Add images and audio",
+   "features": [
+    "images",
+    "audio",
+    "svg",
+    "data-urls",
+    "fallbacks"
+   ]
+  },
+  {
+   "id": "edu",
+   "label": "Publish educational or technical content",
+   "features": [
+    "mathml",
+    "svg",
+    "footnotes",
+    "toc",
+    "scripting",
+    "rs-object",
+    "script-fallback"
+   ]
+  },
+  {
+   "id": "interactive",
+   "label": "Add interactivity",
+   "features": [
+    "scripting",
+    "scripting-iframe",
+    "rs-object",
+    "script-fallback",
+    "consent",
+    "links"
+   ]
+  },
+  {
+   "id": "robust",
+   "label": "Make sure every app opens my book",
+   "features": [
+    "reading-order",
+    "toc",
+    "metadata",
+    "robust",
+    "fallbacks",
+    "packaging"
+   ]
+  }
+ ],
+ "exclude": [
+  "lay-pp-layout-duplication"
+ ]
+};
+
+(function(){
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const fmtDate = d => { if(!d) return "date not given"; const [y,m] = d.split("-"); return (m ? MONTHS[+m-1]+" " : "") + y; };
+  const LABEL = {yes:"Yes", part:"Partly", no:"No", none:"Not tested", na:"N/A"};
+  const ICON = {yes:"✓", part:"◐", no:"✕", none:"–", na:"∅"};
+  const chip = st => `<span class="s ${st}"><span class="ic" aria-hidden="true">${ICON[st]}</span>${LABEL[st]}</span>`;
+  const isDeprecatedName = id => id.startsWith("lay-fxl-") || id.startsWith("fxl-") || id.startsWith("xx-");
+
+  let TESTS = {}, PRODUCTS = [], FEATURES = [], featById = {};
+
+  /* ---- Loading ------------------------------------------------------------ */
+  async function getJSON(url) {
+    const r = await fetch(url, {headers: {"Accept": "application/vnd.github+json"}});
+    if (!r.ok) throw new Error(`${url} answered ${r.status}${r.status === 403 ? " (GitHub API rate limit reached? Try again in an hour.)" : ""}`);
+    return r.json();
+  }
+
+  async function loadTests() {
+    const r = await fetch(CONFIG.testsFragment);
+    if (!r.ok) throw new Error(`${CONFIG.testsFragment} answered ${r.status}`);
+    const doc = new DOMParser().parseFromString(await r.text(), "text/html");
+    const tests = {};
+    doc.querySelectorAll("section").forEach(sec => {
+      const h = sec.querySelector(":scope > h3");
+      if (!h) return;
+      sec.querySelectorAll("tbody > tr").forEach(tr => {
+        const td = tr.querySelectorAll("td");
+        if (td.length < 4) return;
+        let id = (td[0].id || td[0].textContent).trim();
+        if (id === "ocf-font_obfuscation-bis") id = "ocf-font_obfuscation_bis";
+        tests[id] = {
+          desc: td[1].textContent.trim().replace(/\s+/g, " "),
+          req: td[2].textContent.trim().toLowerCase() || "must",
+          coverage: h.textContent.trim(),
+          refs: td[5] ? [...td[5].querySelectorAll("a[href]")].map(a => a.href) : []
+        };
+      });
+    });
+    return tests;
+  }
+
+  const productOf = name => {
+    let n = String(name || "").replace(/\s*\(.*?\)\s*$/, "").trim();
+    if (/publus/i.test(n)) return "PUBLUS Reader";
+    n = n.replace(/\s+v?\d+(\.\d+)+$/, "");          // "Thorium Reader 2.2.0" -> "Thorium Reader"
+    if (n === "Kobo Books") n = "Kobo";
+    return n || "Unnamed reading system";
+  };
+
+  async function loadReports() {
+    const lists = await Promise.all(CONFIG.reportDirs.map(d => getJSON(d.api).then(files => ({d, files}))));
+    const jobs = [];
+    for (const {d, files} of lists) {
+      for (const f of files) {
+        if (f.type !== "file" || !f.name.endsWith(".json") || f.name.startsWith("xx-")) continue;
+        jobs.push(fetch(d.base + f.name).then(r => r.ok ? r.json() : null).then(j => j && ({j, file: f.name, d})).catch(() => null));
+      }
+    }
+    const reports = [];
+    for (const x of await Promise.all(jobs)) {
+      if (!x || !x.j || !x.j.tests) continue;
+      const res = {};
+      for (let [k, v] of Object.entries(x.j.tests)) {
+        if (k === "ocf-font_obfuscation-bis") k = "ocf-font_obfuscation_bis";   // known key typo in some reports
+        res[k] = v === true || v === false ? v : (v === "n/a" ? "na" : null);
+      }
+      let ref = x.j.ref || "";
+      if (ref && !/^https?:/.test(ref)) ref = "https://" + ref;
+      reports.push({file: x.file, path: (x.d.archive ? "epub33/reports/" : "reports/") + x.file, archive: x.d.archive,
+        product: productOf(x.j.name), name: x.j.name, variant: x.j.variant || "", date: x.j.date || "",
+        testedBy: x.j["tested-by"] || "", ref, results: res});
+    }
+    // Use archived EPUB 3.3 reports only for apps that have no current report.
+    const current = new Set(reports.filter(r => !r.archive).map(r => r.product));
+    return reports.filter(r => !r.archive || !current.has(r.product));
+  }
+
+  function build(tests, reports) {
+    TESTS = tests;
+    // Known active tests: described in the fragment, or reported under a current (non-deprecated) name.
+    const skip = id => isDeprecatedName(id) || (DEFS.exclude || []).includes(id);
+    const ids = new Set(Object.keys(tests).filter(id => tests[id].req !== "deprecated" && !skip(id)));
+    reports.forEach(r => Object.keys(r.results).forEach(k => { if (!skip(k)) ids.add(k); }));
+    // Older reports used earlier names for some fixed-layout tests: fill the current name from them.
+    for (const r of reports) for (const id of ids) {
+      if (r.results[id] == null && id.startsWith("lay-pp-")) {
+        const rest = id.slice(7);
+        for (const alt of ["lay-fxl-" + rest, "fxl-" + rest]) if (r.results[alt] != null) { r.results[id] = r.results[alt]; break; }
+      }
+    }
+    const sorted = [...ids].sort(), used = new Set();
+    FEATURES = [];
+    for (const f of DEFS.features) {
+      const t = [];
+      for (const p of f.tests) for (const id of (p.endsWith("*") ? sorted.filter(i => i.startsWith(p.slice(0, -1))) : sorted.filter(i => i === p))) if (!t.includes(id)) t.push(id);
+      if (!t.length) continue;
+      t.forEach(i => used.add(i));
+      FEATURES.push({...f, tests: t});
+    }
+    const other = sorted.filter(i => !used.has(i));
+    if (other.length) FEATURES.push({id: "other", group: "Other", name: "Other tests",
+      what: "Tests that are not yet grouped into a plain-language feature on this page.", tests: other});
+    featById = Object.fromEntries(FEATURES.map(f => [f.id, f]));
+
+    const byName = {};
+    PRODUCTS = [];
+    for (const r of reports) {
+      if (!byName[r.product]) { byName[r.product] = {name: r.product, variants: []}; PRODUCTS.push(byName[r.product]); }
+      byName[r.product].variants.push(r);
+    }
+    PRODUCTS.forEach(p => {
+      p.variants.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      p.latest = p.variants.map(v => v.date).filter(Boolean).sort().pop() || "";
+      p.archive = p.variants.every(v => v.archive);
+    });
+    PRODUCTS.sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  /* ---- Status ------------------------------------------------------------- */
+  function variantStatus(v, f) {
+    let pass = 0, tested = 0, na = 0;
+    for (const t of f.tests) {
+      const r = v.results[t];
+      if (r === true) { pass++; tested++; } else if (r === false) tested++; else if (r === "na") na++;
+    }
+    return {st: tested === 0 ? (na ? "na" : "none") : pass === tested ? "yes" : pass === 0 ? "no" : "part", pass, tested};
+  }
+  function productStatus(p, f) {
+    const real = p.variants.map(v => variantStatus(v, f)).filter(x => x.st !== "none" && x.st !== "na");
+    const anyNa = p.variants.some(v => variantStatus(v, f).st === "na");
+    const st = !real.length ? (anyNa ? "na" : "none") : real.every(x => x.st === "yes") ? "yes" : real.every(x => x.st === "no") ? "no" : "part";
+    return {st, pass: real.reduce((a, x) => a + x.pass, 0), tested: real.reduce((a, x) => a + x.tested, 0)};
+  }
+  const isOld = p => p.archive || (p.latest && p.latest < "2025");
+  const pYear = p => p.latest ? p.latest.slice(0, 4) : "the EPUB 3.3 testing round";
+
+  /* ---- Controls ----------------------------------------------------------- */
+  const taskSel = $("#task");
+  for (const t of DEFS.tasks) taskSel.insertAdjacentHTML("beforeend", `<option value="${esc(t.id)}">${esc(t.label)}</option>`);
+  const params = new URLSearchParams(location.search);
+  if (params.get("task")) taskSel.value = params.get("task");
+  if (params.get("q")) $("#q").value = params.get("q");
+  let view = params.get("view") === "apps" ? "rs" : "feat";
+
+  function visibleFeatures() {
+    const task = DEFS.tasks.find(t => t.id === taskSel.value);
+    const q = $("#q").value.trim().toLowerCase();
+    let feats = task ? task.features.map(id => featById[id]).filter(Boolean) : FEATURES;
+    if (q) feats = feats.filter(f => (f.name + " " + f.what + " " + f.group + " " + f.tests.join(" ")).toLowerCase().includes(q));
+    return {feats, grouped: !task, task};
+  }
+
+  /* ---- Feature view ------------------------------------------------------- */
+  function renderFeatures() {
+    const {feats, grouped} = visibleFeatures();
+    const host = $("#view-feat");
+    if (!feats.length) { host.innerHTML = `<p class="empty">No feature matches your search.</p>`; return 0; }
+    const head = `<tr><th scope="col" class="sticky">Feature</th>` + PRODUCTS.map(p =>
+      `<th scope="col">${esc(p.name)}<span class="plat">${esc(p.variants.map(v => v.variant).filter(Boolean).join(", "))}</span><span class="plat">${p.archive ? "EPUB 3.3 report" : "latest " + esc(fmtDate(p.latest))}</span></th>`).join("") + `</tr>`;
+    let rows = "", lastGroup = null;
+    for (const f of feats) {
+      if (grouped && f.group !== lastGroup) { rows += `<tr class="grp"><th scope="colgroup" colspan="${PRODUCTS.length + 1}">${esc(f.group)}</th></tr>`; lastGroup = f.group; }
+      const did = "d-" + f.id;
+      rows += `<tr><th scope="row" class="sticky"><button type="button" class="feat" aria-expanded="false" aria-controls="${did}">${esc(f.name)}${f.new ? '<span class="badge">EPUB 3.4</span>' : ""}</button><span class="what">${esc(f.what)}</span></th>`;
+      for (const p of PRODUCTS) {
+        const ps = productStatus(p, f);
+        rows += `<td class="c">${chip(ps.st)}${ps.tested ? `<span class="count">${ps.pass}/${ps.tested} tests</span>` : ""}</td>`;
+      }
+      rows += `</tr><tr class="detail" id="${did}" hidden><td colspan="${PRODUCTS.length + 1}"></td></tr>`;
+    }
+    host.innerHTML = `<div class="tablewrap"><table><caption>Support for ${feats.length} feature${feats.length > 1 ? "s" : ""} in ${PRODUCTS.length} reading apps. Select a feature to see the individual tests.</caption><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
+    host.querySelectorAll("button.feat").forEach(b => b.addEventListener("click", () => toggleDetail(b)));
+    return feats.length;
+  }
+
+  function toggleDetail(btn) {
+    const row = document.getElementById(btn.getAttribute("aria-controls"));
+    const open = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!open));
+    row.hidden = open;
+    if (!open && !row.dataset.filled) { row.firstElementChild.innerHTML = detailHTML(featById[row.id.slice(2)]); row.dataset.filled = "1"; }
+  }
+
+  function specLink(url, i) {
+    const m = url.match(/epub-specs\/[^/]+\/([^/#]+)\/?#(.*)$/) || url.match(/TR\/([^/#]+)\/?#(.*)$/);
+    const label = m ? (m[1] === "authoring" ? "EPUB" : m[1] === "rs" ? "Reading Systems" : m[1]) + " §" + m[2].replace(/^(sec|confreq)-/, "") : "spec " + (i + 1);
+    return `<a href="${esc(url)}">${esc(label)}</a>`;
+  }
+
+  function detailHTML(f) {
+    let h = `<div class="detail"><h3>Tests behind “${esc(f.name)}”</h3><div class="tablewrap"><table><thead><tr><th scope="col">Test</th><th scope="col">What it checks</th>`;
+    h += PRODUCTS.map(p => `<th scope="col">${esc(p.name)}</th>`).join("") + `</tr></thead><tbody>`;
+    for (const id of f.tests) {
+      const t = TESTS[id];
+      h += `<tr><th scope="row"><a href="${CONFIG.repo}/tree/main/tests/${esc(id)}"><code>${esc(id)}</code></a>`;
+      if (t && t.req !== "must") h += `<span class="req" title="Requirement level for reading apps">${esc(t.req)}</span>`;
+      h += `</th><td class="wc">${t ? esc(t.desc) + (t.refs.length ? "<br>" + t.refs.map(specLink).join(", ") : "") : '<span class="what">No description published yet.</span>'}</td>`;
+      for (const p of PRODUCTS) {
+        h += `<td><div class="vr">` + p.variants.map(v => {
+          const r = v.results[id];
+          const st = r === true ? "yes" : r === false ? "no" : r === "na" ? "na" : "none";
+          return `<span class="s ${st}" title="${esc(v.variant)}: ${LABEL[st]}"><span class="ic" aria-hidden="true">${ICON[st]}</span>${esc(v.variant || "result")}<span class="skip">: ${LABEL[st]}</span></span>`;
+        }).join("") + `</div></td>`;
+      }
+      h += `</tr>`;
+    }
+    return h + `</tbody></table></div><p style="font-size:.85rem;margin:.6rem 0 0">Tests marked <span class="req">should</span> or <span class="req">may</span> are optional for reading apps under the specification.</p></div>`;
+  }
+
+  /* ---- Reading-app view --------------------------------------------------- */
+  const listNames = (fs, max = 8) => !fs.length ? "" :
+    `<ul>${fs.slice(0, max).map(f => `<li>${esc(f.name)}</li>`).join("")}${fs.length > max ? `<li>…and ${fs.length - max} more</li>` : ""}</ul>`;
+
+  function renderProducts() {
+    const {feats, task} = visibleFeatures();
+    const host = $("#view-rs");
+    if (!feats.length) { host.innerHTML = `<p class="empty">No feature matches your search.</p>`; return 0; }
+    let h = `<div class="cards">`;
+    for (const p of PRODUCTS) {
+      const st = feats.map(f => ({f, ...productStatus(p, f)}));
+      const pick = s => st.filter(x => s.includes(x.st)).map(x => x.f);
+      const yes = pick(["yes"]), part = pick(["part"]), no = pick(["no"]), none = pick(["none", "na"]);
+      const tested = yes.length + part.length + no.length;
+      const scope = task ? `for “${esc(task.label.toLowerCase())}”` : "overall";
+      let summary = "There are no results for these features yet.";
+      if (tested) {
+        const ratio = yes.length / tested;
+        const verdict = ratio >= .8 ? "Strong support" : ratio >= .5 ? "Good support, with gaps" : ratio >= .25 ? "Limited support" : "Little support";
+        summary = `<strong>${verdict}</strong> ${scope}: ${yes.length} of ${tested} tested feature${tested > 1 ? "s" : ""} fully supported` +
+          (part.length ? `, ${part.length} partly` : "") + (no.length ? `, ${no.length} not supported` : "") + (none.length ? `. ${none.length} not tested.` : ".");
+      }
+      const vlist = p.variants.map(v => `<li>${esc(v.variant || "—")}: ${v.archive ? "EPUB 3.3 testing" : "tested " + esc(fmtDate(v.date))}${v.testedBy ? (v.testedBy === "implementer" ? " by the app maker" : " by an independent tester") : ""}</li>`).join("");
+      const ref = p.variants.find(v => v.ref)?.ref;
+      h += `<article class="card"><h2>${ref ? `<a href="${esc(ref)}">${esc(p.name)}</a>` : esc(p.name)}</h2>
+        <p class="meta">${p.variants.length} version${p.variants.length > 1 ? "s" : ""} tested · ${p.archive ? "EPUB 3.3 report only" : "latest " + esc(fmtDate(p.latest))}</p>
+        <p>${summary}</p>
+        ${isOld(p) ? `<p class="warn">${p.archive ? "Only an EPUB 3.3 report exists for this app (no EPUB 3.4 report yet)." : `These results are from ${esc(pYear(p))}.`} The app may have changed since then.</p>` : ""}
+        ${yes.length ? `<h3>Works</h3>${listNames(yes)}` : ""}
+        ${part.length ? `<h3>Works partly</h3>${listNames(part)}` : ""}
+        ${no.length ? `<h3>Doesn't work</h3>${listNames(no)}` : ""}
+        <details><summary>Versions and reports</summary><ul>${vlist}</ul>
+        <p>Reports: ${p.variants.map(v => `<a href="${CONFIG.repo}/blob/main/${esc(v.path)}">${esc(v.file)}</a>`).join(", ")}</p></details>
+      </article>`;
+    }
+    host.innerHTML = h + `</div>`;
+    return feats.length;
+  }
+
+  /* ---- Wiring ------------------------------------------------------------- */
+  function render() {
+    const n = view === "feat" ? renderFeatures() : renderProducts();
+    $("#view-feat").hidden = view !== "feat";
+    $("#view-rs").hidden = view !== "rs";
+    $("#v-feat").setAttribute("aria-pressed", String(view === "feat"));
+    $("#v-rs").setAttribute("aria-pressed", String(view === "rs"));
+    $("#live").textContent = `${n} feature${n === 1 ? "" : "s"} shown`;
+    const u = new URLSearchParams();
+    if (taskSel.value) u.set("task", taskSel.value);
+    if ($("#q").value.trim()) u.set("q", $("#q").value.trim());
+    if (view === "rs") u.set("view", "apps");
+    try { history.replaceState(null, "", u.toString() ? "?" + u : location.pathname); } catch (e) {}
+  }
+
+  async function start() {
+    const status = $("#loadstatus");
+    try {
+      const [tests, reports] = await Promise.all([
+        loadTests().catch(e => { console.warn("Test descriptions unavailable:", e); return {}; }),
+        loadReports()
+      ]);
+      if (!reports.length) throw new Error("No reports could be loaded.");
+      build(tests, reports);
+      const nTests = FEATURES.reduce((a, f) => a + f.tests.length, 0);
+      status.innerHTML = `Loaded live from <a href="${CONFIG.repo}">w3c/epub-tests</a>: ${reports.length} reports, ${PRODUCTS.length} reading apps, ${nTests} tests` +
+        (Object.keys(tests).length ? "." : `. <strong>Test descriptions could not be loaded</strong>, so only test identifiers are shown.`);
+      $("#controls").hidden = false;
+      taskSel.addEventListener("change", render);
+      let timer; $("#q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(render, 150); });
+      $("#v-feat").addEventListener("click", () => { view = "feat"; render(); });
+      $("#v-rs").addEventListener("click", () => { view = "rs"; render(); });
+      render();
+    } catch (e) {
+      console.error(e);
+      status.classList.add("error");
+      status.innerHTML = `The test results could not be loaded (${esc(e.message)}). You can see them directly on the <a href="https://w3c.github.io/epub-tests/results.html">EPUB test suite results page</a>.`;
+    }
+  }
+  start();
+})();
+
+</script>
+</body>
+</html>
