@@ -8,14 +8,14 @@ date: 2026-12-10
 
 # Basic framework and strategies for developing an EPUB documentation 
 
-*Minutes 10 DECEMBER 2026 - 2:00 AM JST | 6:00 PM CET | 5:00 PM GMT | 12:00 PM EST*
+*Minutes 10 DECEMBER 2026 - 2:00 AM JST - 6:00 PM CET - 5:00 PM GMT - 12:00 PM EST*
 
 
 ## Attendees
 
-* Chair:** Wolfgang Schindler
-* Scribe:** Gautier Chomel
-* Attendance:** George, Brady, Gautier, Wolfgang, Dale, Bill, Dan, Will.
+* Chair: Wolfgang 
+* Scribe: Gautier 
+* Attendance: George, Brady, Gautier, Wolfgang, Dale, Bill, Dan, Will.
 
 ## Agenda
 
