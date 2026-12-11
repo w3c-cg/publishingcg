@@ -92,13 +92,13 @@ date: 2026-12-10
 
 ## Resume
 
-Dan introduced a revised EPUB documentation structure built around MDN guidelines and the Diátaxis framework, utilising modern LLM tools for initial drafting. Designed primarily for EPUB authors and publishing developers, this initiative serves as an authoritative grounding reference alongside AI lookup workflows. The group highlighted the need for a sustainable long-term maintenance workflow within the Community Group to ensure the documentation evolves seamlessly with spec updates and real-world implementations. Key immediate next steps include technical reviews led by Brady and Gautier. Charles and Matt are also welcome to give it an eye and ensure it aligns content with the Daisy Knowledge Base, cross-group engagement with the Documentation CG by Will, and the opening of community discussion topics in the epub-specs repository by Dan.
+Dan introduced a revised EPUB documentation structure built around MDN guidelines and the Diátaxis framework, utilising modern LLM tools for initial drafting. Designed primarily for EPUB authors and publishing developers, this initiative serves as an authoritative grounding reference alongside AI lookup workflows. The group highlighted the need for a sustainable long-term maintenance workflow within the Community Group to ensure the documentation evolves seamlessly with spec updates and real-world implementations. Key immediate next steps include technical reviews, cross-group engagement with the Documentation CG and the opening of discussion topics in the epub-specs and publishingcg repositories.
 
 ## Links and ressources
 
-* Documentation personas issue:** [W3C Publishing CG Issue \#127](https://github.com/w3c-cg/publishingcg/issues/127)
-* Entry point for the W3C EPUB Recommendation:** [W3C EPUB Repository](https://github.com/w3c/EPUB)
-* Previous discussions:** [Issue \#88](https://github.com/w3c/publ-cg/issues/88), [Issue \#10](https://github.com/w3c-cg/publishingcg/issues/10)
-* MDN Browser Compatibility Data:** [mdn/browser-compat-data on GitHub](https://github.com/mdn/browser-compat-data)
-* Diátaxis Documentation Framework:** [Diátaxis Framework Guide](https://diataxis.fr/)
-* MDN Contributing Guide:** [Contributing to MDN](https://github.com/mdn/content/blob/main/CONTRIBUTING.md#contributing-to-mdn)
+* Documentation personas issue: [W3C Publishing CG Issue \#127](https://github.com/w3c-cg/publishingcg/issues/127)
+* Entry point for the W3C EPUB Recommendation: [W3C EPUB Repository](https://github.com/w3c/EPUB)
+* Previous discussions: [Issue \#88](https://github.com/w3c/publ-cg/issues/88), [Issue \#10](https://github.com/w3c-cg/publishingcg/issues/10)
+* MDN Browser Compatibility Data: [mdn/browser-compat-data on GitHub](https://github.com/mdn/browser-compat-data)
+* Diátaxis Documentation Framework: [Diátaxis Framework Guide](https://diataxis.fr/)
+* MDN Contributing Guide: [Contributing to MDN](https://github.com/mdn/content/blob/main/CONTRIBUTING.md#contributing-to-mdn)
