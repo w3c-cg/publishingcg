@@ -1,7 +1,7 @@
 ---
-layout:** document
-title:** "Basic framework and strategies for developing an EPUB documentation"
-date:** 2026-10-15
+layout: document
+title: "Basic framework and strategies for developing an EPUB documentation"
+date: 2026-12-10
 ---
 
 ![W3C Logo](https://www.w3.org/Icons/w3c_home)
